@@ -1,10 +1,14 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 
+/**
+ * Carga dinámica de variables de entorno según ENV_NAME.
+ * Nota: dotenv no sobrescribe variables ya inyectadas por CI/CD (GitHub Secrets / Azure DevOps).
+ */
 dotenv.config({
   path: process.env.ENV_NAME
     ? `./env-files/.env.${process.env.ENV_NAME}`
-    : `./env-files/.env.demo`,
+    : `./env-files/.env`,
 });
 
 export default defineConfig({
@@ -17,9 +21,10 @@ export default defineConfig({
   expect: {
     timeout: 30000,
   },
-  // Importante: 'never' en CI evita que el pipeline quede colgado esperando cerrar el navegador
+  // En CI nunca abrimos servidor interactivo para no bloquear el pipeline; en local abre automático
   reporter: [['html', { open: process.env.CI ? 'never' : 'always' }]],
   use: {
+    baseURL: process.env.BASE_URL,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',
@@ -37,21 +42,21 @@ export default defineConfig({
         storageState: './playwright/.auth/auth.json',
       },
     },
-    // {
-    //   name: 'firefox',
-    //   dependencies: ['Setup'],
-    //   use: {
-    //     ...devices['Desktop Firefox'],
-    //     storageState: './playwright/.auth/auth.json',
-    //   },
-    // },
-    // {
-    //   name: 'webkit',
-    //   dependencies: ['Setup'],
-    //   use: {
-    //     ...devices['Desktop Safari'],
-    //     storageState: './playwright/.auth/auth.json',
-    //   },
-    // },
+    {
+      name: 'firefox',
+      dependencies: ['Setup'],
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: './playwright/.auth/auth.json',
+      },
+    },
+    {
+      name: 'webkit',
+      dependencies: ['Setup'],
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: './playwright/.auth/auth.json',
+      },
+    },
   ],
 });

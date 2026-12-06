@@ -20,7 +20,6 @@
     "tests/**/*.ts",
     "pages/**/*.ts",
     "fixtures/**/*.ts",
-    "tests/**/*.ts",
     "data/**/*.json"
   ]
 }

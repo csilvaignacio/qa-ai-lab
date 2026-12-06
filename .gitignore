@@ -1,8 +1,15 @@
-
-# Playwright
+# .gitignore
 node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Jamás subir cookies/tokens activos
 /playwright/.auth/
+
+# Ignorar todos los .env locales, excepto la plantilla vacía de ejemplo
+/env-files/.env.*
+!/env-files/.env.example
+
+.DS_Store

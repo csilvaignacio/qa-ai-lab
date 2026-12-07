@@ -9,6 +9,7 @@ node_modules/
 /playwright/.auth/
 
 # Ignorar todos los .env locales, excepto la plantilla vacía de ejemplo
+/env-files/.env
 /env-files/.env.*
 !/env-files/.env.example
 

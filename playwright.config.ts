@@ -13,13 +13,13 @@ dotenv.config({
 
 export default defineConfig({
   testDir: './tests',
-  fullyParallel: false,
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  timeout: 90000,
+  timeout: 60000,
   expect: {
-    timeout: 30000,
+    timeout: 15000,
   },
   // En CI nunca abrimos servidor interactivo para no bloquear el pipeline; en local abre automático
   reporter: [['html', { open: process.env.CI ? 'never' : 'always' }]],

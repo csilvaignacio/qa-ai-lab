@@ -30,7 +30,7 @@ export default tseslint.config(
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-unused-vars': [
         'warn',
-        { argsIgnorePattern: '^(gotoUrl|logout|_)', varsIgnorePattern: '^_' },
+        { argsIgnorePattern: '^(gotoUrl|_)', varsIgnorePattern: '^_' },
       ],
     },
   },

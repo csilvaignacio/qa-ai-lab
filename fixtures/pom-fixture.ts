@@ -1,6 +1,6 @@
 
 import { test as baseTest } from '@playwright/test';
-import { LoginPage } from '@pages/LoginPages';
+import { LoginPage } from '@pages/LoginPage';
 import { DashboardPage } from '@pages/DashboardPage';
 
 

@@ -15,11 +15,11 @@ export class LoginPage {
     this.invalidCredentialsErrorPopup = page.getByRole('alert');
   }
 
-  async gotoOrangeHrm() {
+  async goto() {
     await this.page.goto('web/index.php/auth/login');
   }
 
-  async loginOrangeHrm(userName: string, password: string) {
+  async login(userName: string, password: string) {
     await this.usernameInput.fill(userName);
     await this.passwordInput.fill(password);
     await this.loginButton.click();

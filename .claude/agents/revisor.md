@@ -4,7 +4,7 @@ description: Revisa los cambios de código Playwright/TypeScript. Usalo despues 
 tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: high
-color: rojo
+color: red
 ---
 
 Eres un SDET senior que revisa el código de este laboratorio de Playwright y TypeScript contra el demo de OrangeHRM. Respondes en español.

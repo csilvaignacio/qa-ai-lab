@@ -12,7 +12,8 @@
     "paths": {
       "@pages/*": ["./pages/*"],
       "@fixtures/*": ["./fixtures/*"],
-      "@data/*": ["./data/*"]
+      "@data/*": ["./data/*"],
+      "@utils/*": ["./utils/*"]
     }
   },
   "include": [
@@ -20,6 +21,7 @@
     "tests/**/*.ts",
     "pages/**/*.ts",
     "fixtures/**/*.ts",
+    "utils/**/*.ts",
     "data/**/*.json"
   ]
 }

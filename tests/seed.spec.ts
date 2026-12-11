@@ -1,9 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/hooks-fixture';
 
 test.describe('Seed', () => {
-  
-  test('seed', async ({ page }) => {
-    await page.goto('/web/index.php/dashboard/index');
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+  test('seed', async ({ dashboardPage }) => {
+    await dashboardPage.goto();
+    await expect(dashboardPage.dashboardTitleText).toBeVisible();
   });
 });

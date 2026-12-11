@@ -9,7 +9,7 @@ export class DashboardPage {
   constructor(page: Page) {
     this.page = page;
     this.dashboardTitleText = page.getByRole('heading', { name: 'Dashboard' });
-    this.userDropdown = page.locator('.oxd-userdropdown-tab');
+    this.userDropdown = page.getByRole('banner').getByRole('img', { name: 'profile picture' });
     this.logoutMenuItem = page.getByRole('menuitem', { name: 'Logout' });
   }
 

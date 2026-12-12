@@ -2,6 +2,7 @@ import { Locator, Page } from '@playwright/test';
 
 export class DashboardPage {
   readonly page: Page;
+  readonly path = 'web/index.php/dashboard/index';
   readonly dashboardTitleText: Locator;
   readonly userDropdown: Locator;
   readonly logoutMenuItem: Locator;
@@ -14,7 +15,7 @@ export class DashboardPage {
   }
 
   async goto() {
-    await this.page.goto('web/index.php/dashboard/index');
+    await this.page.goto(this.path);
   }
 
   async logout() {

@@ -1,0 +1,7 @@
+{
+  "invalid": {
+    "userName": "usuario.inexistente",
+    "password": "clave-incorrecta-123",
+    "whitespaceUserName": "   "
+  }
+}

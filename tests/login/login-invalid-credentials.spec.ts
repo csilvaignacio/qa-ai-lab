@@ -1,0 +1,22 @@
+// spec: specs/login.plan.md
+
+import { test, expect } from '@fixtures/hooks-fixture';
+import user from '@data/login/user.json';
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test('Credenciales inexistentes muestran «Invalid credentials»', async ({
+  loginPage,
+  dashboardPage,
+  page,
+}) => {
+  // 1. Abrir la pantalla de login.
+  await loginPage.goto();
+  await expect(loginPage.loginButton).toBeVisible();
+
+  // 2. Completar «Username» con `user.invalid.userName` y «Password» con `user.invalid.password`, y pulsar «Login».
+  await loginPage.login(user.invalid.userName, user.invalid.password);
+  await expect(loginPage.invalidCredentialsMessageText).toBeVisible();
+  await expect(page).toHaveURL(loginPage.path);
+  await expect(dashboardPage.dashboardTitleText).toBeHidden();
+});

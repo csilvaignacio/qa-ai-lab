@@ -44,6 +44,17 @@ export default tseslint.config(
       'playwright/no-wait-for-timeout': 'warn',
     },
   },
+  {
+    // Hooks de los agentes: scripts de Node en CommonJS
+    files: ['.claude/hooks/**/*.cjs'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: { require: 'readonly', process: 'readonly', module: 'readonly' },
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
   eslintConfigPrettier
 );
 

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./env-files/.env)",
+      "Read(./env-files/.env.local)",
+      "Read(./env-files/.env.*.local)",
+      "Edit(./env-files/.env)",
+      "Edit(./env-files/.env.local)",
+      "Edit(./env-files/.env.*.local)",
+      "Read(./playwright/.auth/**)",
+      "Edit(./playwright/.auth/**)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ],
+    "allow": [
+      "Bash(npx playwright-cli:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(PLAYWRIGHT_HTML_OPEN=never npx playwright test:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run format:check)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Read|Edit|Write|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/secrets-guard.cjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

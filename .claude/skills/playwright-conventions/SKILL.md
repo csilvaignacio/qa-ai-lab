@@ -32,6 +32,8 @@ Estas reglas valen para todo el código de `tests/`, `pages/`, `fixtures/`, `uti
 - Los Page Objects viven en `pages/`, con locators y acciones y sin aserciones, y se registran en `fixtures/pom-fixture.ts`. Los tests los reciben como fixtures, nunca con `new`.
 - Se navega con el `goto()` del Page Object, nunca con `page.goto` en el test.
 - Las aserciones van en el test y comprueban un resultado observable, no solo que no hubo error.
+- Cada test va dentro de un `test.describe` con el nombre del grupo del plan, y se llama como el escenario; los dos sin el número.
+- Cada paso del plan va en un `await test.step()` dentro del test, nunca en un Page Object, con sus acciones y aserciones. El título es el texto del paso, sin el número ni los backticks. Los pasos no se anidan. Si un paso posterior necesita un valor, el paso lo devuelve: `const cookies = await test.step(...)`.
 - Un test sigue un solo camino: sin `if`, bucles ni `try/catch`.
 - Cada test corre solo, en cualquier orden y en paralelo. Prohibido `test.describe.serial`, `test.describe.configure({ mode: 'serial' })`, variables compartidas a nivel de módulo y `beforeAll` que cree datos para varios tests.
 

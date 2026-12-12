@@ -5,31 +5,38 @@ import { getCredentials } from '@utils/credentials';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('Tras «Logout» la sesión deja de ser válida', async ({
-  loginPage,
-  dashboardPage,
-  page,
-  context,
-}) => {
-  const { user, pass } = getCredentials();
+test.describe('Cierre de sesión', () => {
+  test('Tras «Logout» la sesión deja de ser válida', async ({
+    loginPage,
+    dashboardPage,
+    page,
+    context,
+  }) => {
+    const { user, pass } = getCredentials();
 
-  // 1. Iniciar sesión con `getCredentials()` en un contexto propio y, con el Dashboard visible, guardar las cookies de esa sesión.
-  await loginPage.goto();
-  await loginPage.login(user, pass);
-  await expect(dashboardPage.dashboardTitleText).toBeVisible();
-  const sessionCookies = await context.cookies();
-  expect(sessionCookies.map((cookie) => cookie.name)).toContain('orangehrm');
+    const sessionCookies =
+      await test.step('Iniciar sesión con getCredentials() en un contexto propio y, con el Dashboard visible, guardar las cookies de esa sesión.', async () => {
+        await loginPage.goto();
+        await loginPage.login(user, pass);
+        await expect(dashboardPage.dashboardTitleText).toBeVisible();
+        const cookies = await context.cookies();
+        expect(cookies.map((cookie) => cookie.name)).toContain('orangehrm');
+        return cookies;
+      });
 
-  // 2. Abrir el menú de usuario (imagen «profile picture» de la cabecera) y elegir «Logout».
-  await dashboardPage.logout();
-  await expect(page).toHaveURL(loginPage.path);
-  await expect(loginPage.loginButton).toBeVisible();
+    await test.step('Abrir el menú de usuario (imagen «profile picture» de la cabecera) y elegir «Logout».', async () => {
+      await dashboardPage.logout();
+      await expect(page).toHaveURL(loginPage.path);
+      await expect(loginPage.loginButton).toBeVisible();
+    });
 
-  // 3. Restaurar en el navegador las cookies guardadas antes del logout y abrir `/web/index.php/dashboard/index`.
-  await context.clearCookies();
-  await context.addCookies(sessionCookies);
-  await dashboardPage.goto();
-  await expect(page).toHaveURL(loginPage.path);
-  await expect(loginPage.loginButton).toBeVisible();
-  await expect(dashboardPage.dashboardTitleText).toBeHidden();
+    await test.step('Restaurar en el navegador las cookies guardadas antes del logout y abrir /web/index.php/dashboard/index.', async () => {
+      await context.clearCookies();
+      await context.addCookies(sessionCookies);
+      await dashboardPage.goto();
+      await expect(page).toHaveURL(loginPage.path);
+      await expect(loginPage.loginButton).toBeVisible();
+      await expect(dashboardPage.dashboardTitleText).toBeHidden();
+    });
+  });
 });

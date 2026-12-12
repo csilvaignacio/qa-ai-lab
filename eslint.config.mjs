@@ -37,12 +37,48 @@ export default defineConfig(
   },
   {
     ...playwright.configs['flat/recommended'],
-    files: ['tests/**/*.ts', 'fixtures/**/*.ts'],
+    files: ['tests/**/*.ts', 'fixtures/**/*.ts', 'pages/**/*.ts'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
+      // Convenciones del proyecto: van como 'error' para que también fallen en CI
+      'playwright/no-conditional-in-test': 'error',
+      'playwright/no-element-handle': 'error',
       'playwright/no-focused-test': 'error',
+      'playwright/no-force-option': 'error',
+      'playwright/no-nested-step': 'error',
+      'playwright/no-networkidle': 'error',
+      'playwright/no-nth-methods': 'error',
       'playwright/no-page-pause': 'error',
-      'playwright/no-wait-for-timeout': 'warn',
+      'playwright/no-raw-locators': 'error',
+      'playwright/no-wait-for-navigation': 'error',
+      'playwright/no-wait-for-selector': 'error',
+      'playwright/no-wait-for-timeout': 'error',
+      'playwright/prefer-web-first-assertions': 'error',
+    },
+  },
+  {
+    // Estructura de los tests
+    files: ['tests/**/*.spec.ts'],
+    rules: {
+      'playwright/require-top-level-describe': 'error',
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@playwright/test',
+              message: "Importa test y expect desde '@fixtures/hooks-fixture'.",
+            },
+          ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'NewExpression[callee.name=/Page$/]',
+          message: 'Los Page Objects se reciben como fixtures, no se crean con new.',
+        },
+      ],
     },
   },
   {

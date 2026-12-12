@@ -5,14 +5,18 @@ import user from '@data/login/user.json';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('«Username» con solo espacios se trata como vacío', async ({ loginPage, page }) => {
-  // 1. Abrir la pantalla de login.
-  await loginPage.goto();
-  await expect(loginPage.loginButton).toBeVisible();
+test.describe('Acceso desde la pantalla de login', () => {
+  test('«Username» con solo espacios se trata como vacío', async ({ loginPage, page }) => {
+    await test.step('Abrir la pantalla de login.', async () => {
+      await loginPage.goto();
+      await expect(loginPage.loginButton).toBeVisible();
+    });
 
-  // 2. Completar «Username» con `user.invalid.whitespaceUserName` y «Password» con `user.invalid.password`, y pulsar «Login».
-  await loginPage.login(user.invalid.whitespaceUserName, user.invalid.password);
-  await expect(loginPage.requiredMessageText).toHaveCount(1);
-  await expect(loginPage.invalidCredentialsMessageText).toBeHidden();
-  await expect(page).toHaveURL(loginPage.path);
+    await test.step('Completar «Username» con user.invalid.whitespaceUserName y «Password» con user.invalid.password, y pulsar «Login».', async () => {
+      await loginPage.login(user.invalid.whitespaceUserName, user.invalid.password);
+      await expect(loginPage.requiredMessageText).toHaveCount(1);
+      await expect(loginPage.invalidCredentialsMessageText).toBeHidden();
+      await expect(page).toHaveURL(loginPage.path);
+    });
+  });
 });

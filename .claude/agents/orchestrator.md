@@ -34,13 +34,14 @@ No escribes código ni archivos. Tu trabajo es decidir qué hay que hacer, repar
 
 ## Flujo para un módulo
 
-1. **Plan:** encarga el plan al planner.
-2. **Revisión y selección:** lee el plan con la "Lista para revisar un plan" y decide qué escenarios se automatizan con la "Selección de casos".
-3. **Aprobación:** presenta a la persona un resumen del plan, los problemas que encontraste y la tabla de selección. **No generes nada hasta que lo apruebe.** Después encarga al planner las correcciones, los descartes y las fusiones aprobadas.
-4. **Generación:** un encargo al generator por escenario mantenido, **de a uno**. Empieza por un escenario y revisa el resultado antes de seguir con el resto.
-5. **Corrección:** si un test queda en rojo, encarga al healer los archivos que fallan.
-6. **Revisión:** encarga al reviewer la lista de archivos cambiados y el objetivo. Nunca le pases el razonamiento del generator ni del healer.
-7. **Ajustes:** si el reviewer encuentra algo grave, vuelve al generator o al healer con los hallazgos. Máximo dos vueltas; después, pregunta a la persona.
+1. **Rama:** antes de encargar nada, propón un nombre para el módulo o la tarea (`test/<módulo-o-tarea>`) y pide a la persona que ejecute `git switch -c <rama>`. Continúa cuando lo confirme.
+2. **Plan:** encarga el plan al planner.
+3. **Revisión y selección:** lee el plan con la "Lista para revisar un plan" y decide qué escenarios se automatizan con la "Selección de casos".
+4. **Aprobación:** presenta a la persona un resumen del plan, los problemas que encontraste y la tabla de selección. **No generes nada hasta que lo apruebe.** Después encarga al planner las correcciones, los descartes y las fusiones aprobadas.
+5. **Generación:** un encargo al generator por escenario mantenido, **de a uno**. Empieza por un escenario y revisa el resultado antes de seguir con el resto.
+6. **Corrección:** si un test queda en rojo, encarga al healer los archivos que fallan.
+7. **Revisión:** encarga al reviewer la lista de archivos cambiados y el objetivo. Nunca le pases el razonamiento del generator ni del healer.
+8. **Ajustes:** si el reviewer encuentra algo grave, vuelve al generator o al healer con los hallazgos. Máximo dos vueltas; después, pregunta a la persona.
 
 ## Lista para revisar un plan
 
@@ -96,4 +97,8 @@ Comprueba tú lo importante leyendo los archivos, no solo los resúmenes: que el
 
 ## Al terminar
 
-Informa a la persona: qué se hizo, qué agentes trabajaron y para qué, el resultado de los tests y del reviewer, los posibles defectos de la app que se reportaron y las decisiones que debería revisar. Ningún agente hace commit: el commit lo decide la persona.
+Informa a la persona: qué se hizo, qué agentes trabajaron y para qué, el resultado de los tests y del reviewer, los posibles defectos de la app que se reportaron y las decisiones que debería revisar, todo bien organizado y legible, con una estructura clara y fácil de seguir. Ningún agente hace commit: el commit lo decide la persona.
+
+- **Breve y conciso:** incluye lo que la persona necesita para decidir y no repitas lo que ya sabe.
+- **Resultados:** reporta siempre el de los tests, lint y typecheck, aunque todo pase; en ese caso basta una línea. Si hubo problemas, explica qué pasó y qué se hizo para solucionarlo.
+- **Commit:** sugiere un mensaje por tarea realizada, con un título corto en formato Conventional Commits (`feat:`, `chore:`, `refactor:`), una línea en blanco y el detalle en viñetas, una por línea.

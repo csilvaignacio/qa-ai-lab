@@ -1,10 +1,11 @@
 // eslint.config.mjs
 import eslint from '@eslint/js';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import playwright from 'eslint-plugin-playwright';
 import eslintConfigPrettier from 'eslint-config-prettier';
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       'node_modules/**',
@@ -57,4 +58,3 @@ export default tseslint.config(
   },
   eslintConfigPrettier
 );
-

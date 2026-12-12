@@ -6,9 +6,7 @@ import dotenv from 'dotenv';
  * Nota: dotenv no sobrescribe variables ya inyectadas por CI/CD (GitHub Secrets / Azure DevOps).
  */
 dotenv.config({
-  path: process.env.ENV_NAME
-    ? `./env-files/.env.${process.env.ENV_NAME}`
-    : `./env-files/.env`,
+  path: process.env.ENV_NAME ? `./env-files/.env.${process.env.ENV_NAME}` : `./env-files/.env`,
 });
 
 export default defineConfig({

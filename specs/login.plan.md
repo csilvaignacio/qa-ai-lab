@@ -10,8 +10,6 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 
 ### 1. Acceso desde la pantalla de login
 
-**Seed:** ninguno
-
 #### 1.1. Acceso con credenciales válidas lleva al Dashboard
 
 **Archivo:** `tests/login/login-valid-credentials.spec.ts`
@@ -73,8 +71,6 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 
 ### 2. Cierre de sesión
 
-**Seed:** ninguno
-
 #### 2.2. Tras «Logout» la sesión deja de ser válida
 
 **Archivo:** `tests/login/logout-invalidates-session.spec.ts`
@@ -94,8 +90,6 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 
 ### 3. Protección de rutas internas
 
-**Seed:** ninguno
-
 #### 3.1. Abrir el Dashboard sin sesión redirige al login
 
 **Archivo:** `tests/login/protected-route-redirects-to-login.spec.ts`
@@ -110,8 +104,6 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
    - espera: se ve el botón «Login» y no se ve el encabezado «Dashboard».
 
 ### 4. Enlace «Forgot your password?»
-
-**Seed:** ninguno
 
 #### 4.1. «Forgot your password?» abre la pantalla «Reset Password»
 

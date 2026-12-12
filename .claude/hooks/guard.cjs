@@ -18,7 +18,6 @@ const PROTECTED = [
   '.gitignore',
   '.prettierignore',
   '.prettierrc.json',
-  'tests/seed.spec.ts',
   'utils/credentials.ts',
   'env-files/',
   'playwright/.auth/',

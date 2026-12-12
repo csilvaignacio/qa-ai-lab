@@ -50,7 +50,6 @@ No escribes código ni archivos. Tu trabajo es decidir qué hay que hacer, repar
 - En `data/` solo hay valores que se ingresan y textos esperados que dependen de ellos. Las rutas y los textos fijos de la UI van en los Page Objects.
 - Los archivos de datos nombran la entidad (`data/pim/employee.json`), no repiten el módulo (`data/pim/pim.json`).
 - Ninguna credencial real en el plan: el login válido usa `getCredentials()`.
-- Los grupos que empiezan sin sesión o con sesión propia tienen `Seed: ninguno`.
 
 ## Selección de casos
 

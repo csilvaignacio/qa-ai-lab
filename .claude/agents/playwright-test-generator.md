@@ -39,7 +39,7 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 
 ## Formato del test
 
-- El archivo empieza con `// spec: <plan>` y, si el grupo del plan tiene seed, `// seed: <seed>`. Si el seed es `ninguno`, esa línea no va.
+- El archivo empieza con `// spec: <plan>`.
 - Un `test.step` por cada paso del plan, aunque el paso requiera varias acciones, como indica la skill `playwright-conventions`. Sin comentarios que repitan el texto del paso.
 
 ## Convenciones

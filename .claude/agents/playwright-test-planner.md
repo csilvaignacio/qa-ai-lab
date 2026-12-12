@@ -44,8 +44,6 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 
 ### 1. <Grupo>
 
-**Seed:** `tests/seed.spec.ts` | ninguno
-
 #### 1.1. <Nombre del escenario>
 
 **Archivo:** `tests/<module>/<scenario-name>.spec.ts`
@@ -69,7 +67,6 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 | --------- | ------ |
 ```
 
-- **Seed:** `tests/seed.spec.ts` solo si los escenarios del grupo empiezan con sesión, porque el seed entra al Dashboard con la sesión guardada. Si empiezan sin sesión o con sesión propia, `ninguno`.
 - **Archivo:** en inglés y en kebab-case.
 - **Riesgo:** un defecto concreto ("acepta una contraseña incorrecta"), no una descripción del paso ("prueba el login"). Si dos escenarios detectan el mismo defecto, sobra uno.
 - **Casos descartados:** la sección empieza vacía. La completa el orquestador cuando decide qué escenarios no se automatizan; si te pide sacar escenarios, muévelos ahí con su motivo y no renumeres los que quedan.

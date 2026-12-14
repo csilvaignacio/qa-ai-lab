@@ -2,7 +2,7 @@ import { test, expect } from '@fixtures/hooks-fixture';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test.describe('Protección de rutas internas', () => {
+test.describe('Sesión', () => {
   test(
     'Abrir el Dashboard sin sesión redirige al login',
     { tag: '@regression', annotation: { type: 'spec', description: 'specs/login.plan.md' } },

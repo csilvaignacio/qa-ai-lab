@@ -3,7 +3,7 @@ import user from '@data/login/user.json';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test.describe('Acceso desde la pantalla de login', () => {
+test.describe('Login', () => {
   test(
     'Credenciales inexistentes muestran «Invalid credentials»',
     { tag: '@regression', annotation: { type: 'spec', description: 'specs/login.plan.md' } },

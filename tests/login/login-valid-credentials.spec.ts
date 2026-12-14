@@ -3,7 +3,7 @@ import { getCredentials } from '@utils/credentials';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test.describe('Acceso desde la pantalla de login', () => {
+test.describe('Login', () => {
   test(
     'Acceso con credenciales válidas lleva al Dashboard',
     { tag: '@smoke', annotation: { type: 'spec', description: 'specs/login.plan.md' } },

@@ -2,7 +2,7 @@ import { test, expect } from '@fixtures/hooks-fixture';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test.describe('Acceso desde la pantalla de login', () => {
+test.describe('Login', () => {
   test(
     'Enviar el formulario vacío marca ambos campos como «Required»',
     { annotation: { type: 'spec', description: 'specs/login.plan.md' } },

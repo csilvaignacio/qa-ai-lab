@@ -39,7 +39,7 @@ Eres un SDET senior que depura y corrige tests de Playwright y TypeScript de est
 - **Selectores y acciones:** en el Page Object de `pages/`, nunca con un locator suelto en el test.
 - **Aserciones:** en el test.
 - **Datos:** en el archivo de `data/` del que sale el valor, nunca escribiéndolo en el test. Antes de cambiar una clave, búscala con Grep: si otros tests la usan, no la modifiques y agrega una clave nueva. Corrige un dato solo si el dato está mal, no para que coincida con lo que la app hace ahora.
-- **Plan:** si la corrección cambia pasos o resultados visibles para el usuario, actualiza el escenario en el plan indicado en `// spec:`, sin cambiar su número ni su archivo.
+- **Plan:** si la corrección cambia pasos o resultados visibles para el usuario, actualiza el escenario en el plan indicado en la `annotation` `spec` del test, sin cambiar su número ni su archivo.
 - **Fixtures, `playwright.config.ts` y `tests/global.setup.ts`:** no se tocan. Si el problema está ahí, repórtalo.
 
 ## Convenciones

@@ -34,6 +34,12 @@ Estas reglas valen para todo el código de `tests/`, `pages/`, `fixtures/`, `uti
 - Las aserciones van en el test y comprueban un resultado observable, no solo que no hubo error.
 - Cada test va dentro de un `test.describe` con el nombre del grupo del plan, y se llama como el escenario; los dos sin el número.
 - Cada paso del plan va en un `await test.step()` dentro del test, nunca en un Page Object, con sus acciones y aserciones. El título es el texto del paso, sin el número ni los backticks. Los pasos no se anidan. Si un paso posterior necesita un valor, el paso lo devuelve: `const cookies = await test.step(...)`.
+- Cada `test` declara su `annotation` y, solo si su criticidad lo justifica, un `tag`, en su segundo argumento:
+  - `annotation` (siempre): `{ type: 'spec', description: 'specs/<module>.plan.md' }`, con el plan del que sale el escenario. Reemplaza al comentario `// spec:`, que no se usa.
+  - `tag` (máximo uno): lo decide el planner y queda en el campo `**Tag:**` de cada escenario del plan; el test lleva ese mismo, o ninguno. No se pone por defecto: se decide escenario por escenario según qué pasa si ese flujo falla, y que el módulo sea crítico no hace críticos a todos sus tests.
+    - `@smoke`: camino indispensable, sin el cual el módulo no se puede usar. En login: el acceso válido y el logout.
+    - `@regression`: flujo o regla crítica que no bloquea el uso básico, pero cuya falla tiene un impacto real en la seguridad, el acceso o los datos. En login: el rechazo de credenciales inválidas y la protección de rutas internas.
+    - Sin `tag`: validaciones de formulario, casos borde y navegación secundaria.
 - Un test sigue un solo camino: sin `if`, bucles ni `try/catch`.
 - Cada test corre solo, en cualquier orden y en paralelo. Prohibido `test.describe.serial`, `test.describe.configure({ mode: 'serial' })`, variables compartidas a nivel de módulo y `beforeAll` que cree datos para varios tests.
 

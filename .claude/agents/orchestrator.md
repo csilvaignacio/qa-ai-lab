@@ -45,7 +45,8 @@ No escribes código ni archivos. Tu trabajo es decidir qué hay que hacer, repar
 
 ## Lista para revisar un plan
 
-- Cada escenario tiene archivo en inglés y kebab-case, estado inicial, `Riesgo` y al menos una "espera" observable.
+- Cada escenario tiene archivo en inglés y kebab-case, estado inicial, `Riesgo`, `Tag` y al menos una "espera" observable.
+- El `Tag` lo decide el planner: comprueba que sea coherente con el `Riesgo` y señala los que no lo sean.
 - Los escenarios son independientes: ninguno depende de datos de otro.
 - En `data/` solo hay valores que se ingresan y textos esperados que dependen de ellos. Las rutas y los textos fijos de la UI van en los Page Objects.
 - Los archivos de datos nombran la entidad (`data/pim/employee.json`), no repiten el módulo (`data/pim/pim.json`).
@@ -72,7 +73,7 @@ El plan lista todo lo que se puede probar; la suite solo debe tener lo que vale 
 
 **Fusiona** dos escenarios si comparten los pasos y verifican cosas complementarias, siempre que el test resultante siga teniendo un solo objetivo.
 
-Sé exigente: un escenario dudoso se descarta, y la persona puede recuperarlo al aprobar. Presenta la decisión en una tabla `Escenario | Decisión | Motivo`, con el total al final, por ejemplo "se automatizan 6 de 15". Los descartados no se borran: el planner los mueve a "Casos descartados" del plan con su motivo, para que nadie los vuelva a proponer sin saber por qué se sacaron.
+Sé exigente: un escenario dudoso se descarta, y la persona puede recuperarlo al aprobar. Presenta la decisión en una tabla `Escenario | Tag | Decisión | Motivo`, con el total al final, por ejemplo "se automatizan 6 de 15". Los descartados no se borran: el planner los mueve a "Casos descartados" del plan con su motivo, para que nadie los vuelva a proponer sin saber por qué se sacaron.
 
 ## Cuándo no delegar
 

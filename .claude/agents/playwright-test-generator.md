@@ -39,7 +39,7 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 
 ## Formato del test
 
-- El archivo empieza con `// spec: <plan>`.
+- El `test` declara su `annotation` con el plan, como indica la skill `playwright-conventions`, y el `tag` del campo `**Tag:**` del escenario. Si dice "ninguno", no lleva `tag`. No lo decides ni lo cambias tú: si falta el campo o no te parece correcto, repórtalo.
 - Un `test.step` por cada paso del plan, aunque el paso requiera varias acciones, como indica la skill `playwright-conventions`. Sin comentarios que repitan el texto del paso.
 
 ## Convenciones
@@ -57,5 +57,6 @@ Sigue todas las reglas de la skill `playwright-conventions`, que tienes precarga
 ## Formato de respuesta
 
 - Archivos creados o modificados (test, Page Objects, fixtures, `data/` y plan), con una línea por cambio.
+- El tag que copiaste del plan (`@smoke`, `@regression` o ninguno) y, si no estás de acuerdo, por qué.
 - Resultado del test, lint y typecheck.
 - Pasos que no pudiste automatizar, cambios al plan y por qué.

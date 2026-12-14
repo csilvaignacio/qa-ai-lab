@@ -6,6 +6,7 @@ model: sonnet
 color: green
 skills:
   - playwright-cli-session
+  - playwright-conventions
 hooks:
   PreToolUse:
     - matcher: 'Write|Edit|MultiEdit|Bash|PowerShell'
@@ -50,6 +51,7 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 **Estado inicial:** con sesión | sin sesión | sesión propia
 **Datos:** `employee.valid` en `data/pim/employee.json` | ninguno
 **Riesgo:** <qué defecto de la app detectaría este escenario>
+**Tag:** `@smoke` | `@regression` | ninguno
 
 **Pasos:**
 
@@ -69,6 +71,7 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 
 - **Archivo:** en inglés y en kebab-case.
 - **Riesgo:** un defecto concreto ("acepta una contraseña incorrecta"), no una descripción del paso ("prueba el login"). Si dos escenarios detectan el mismo defecto, sobra uno.
+- **Tag:** lo decides tú, con el criterio de la skill `playwright-conventions`, que tienes precargada. Sale del `Riesgo`: qué pasa si ese flujo falla. No se pone por defecto; si no corresponde, escribe "ninguno".
 - **Casos descartados:** la sección empieza vacía. La completa el orquestador cuando decide qué escenarios no se automatizan; si te pide sacar escenarios, muévelos ahí con su motivo y no renumeres los que quedan.
 - **Estado inicial:** "con sesión" por defecto, "sin sesión" en los escenarios de login y "sesión propia" en los que cierran sesión, porque el logout invalida la sesión que comparten los demás tests.
 - **Pasos:** a nivel de usuario ("Completar «First Name»"), no de API. Los datos se citan por su clave, como `employee.valid.firstName`.

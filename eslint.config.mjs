@@ -61,6 +61,7 @@ export default defineConfig(
     files: ['tests/**/*.spec.ts'],
     rules: {
       'playwright/require-top-level-describe': 'error',
+      'playwright/valid-test-tags': ['error', { allowedTags: ['@smoke', '@regression'] }],
       'no-restricted-imports': [
         'error',
         {
@@ -77,6 +78,16 @@ export default defineConfig(
         {
           selector: 'NewExpression[callee.name=/Page$/]',
           message: 'Los Page Objects se reciben como fixtures, no se crean con new.',
+        },
+        {
+          selector:
+            "CallExpression[callee.name='test']:not(:has(Property[key.name='annotation'] ObjectExpression:has(Property[key.name='type'][value.value='spec']):has(Property[key.name='description'][value.value=/^specs.+[.]plan[.]md$/])))",
+          message:
+            "Cada test lleva annotation: { type: 'spec', description: 'specs/<module>.plan.md' }.",
+        },
+        {
+          selector: "Property[key.name='tag'] > ArrayExpression[elements.length>1]",
+          message: 'Cada test lleva un solo tag: @smoke o @regression.',
         },
       ],
     },

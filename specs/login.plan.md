@@ -16,6 +16,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sin sesión
 **Datos:** ninguno (credenciales vía `getCredentials()`)
 **Riesgo:** rechaza un usuario válido o, tras autenticarlo, no lo lleva al Dashboard.
+**Tag:** `@smoke`
 
 **Pasos:**
 
@@ -30,6 +31,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sin sesión
 **Datos:** `user.invalid` en `data/login/user.json`
 **Riesgo:** acepta credenciales que no existen, o rechaza sin mostrar el mensaje de error o dejando al usuario fuera de la pantalla de login.
+**Tag:** `@regression`
 
 **Pasos:**
 
@@ -45,6 +47,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sin sesión
 **Datos:** ninguno
 **Riesgo:** no valida los campos obligatorios en el cliente y envía un formulario vacío al servidor (aparece «Invalid credentials» en vez de «Required»).
+**Tag:** ninguno
 **Límite:** el test no comprueba que cada mensaje «Required» esté bajo su campo. La app no asocia los mensajes con los campos (sin `aria-describedby`, `aria-invalid` ni `for`), y distinguirlos exigiría CSS, XPath o posición, que las convenciones prohíben. Solo se verifica que hay dos mensajes «Required».
 
 **Pasos:**
@@ -59,6 +62,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sin sesión
 **Datos:** `user.invalid.whitespaceUserName` y `user.invalid.password` en `data/login/user.json`
 **Riesgo:** acepta un «Username» compuesto solo por espacios como valor válido y lo envía al servidor, en vez de exigirlo como obligatorio.
+**Tag:** ninguno
 **Límite:** el test no comprueba que el mensaje «Required» esté bajo «Username», porque la app no asocia los mensajes con los campos (sin `aria-describedby`, `aria-invalid` ni `for`) y distinguirlos exigiría CSS, XPath o posición, que las convenciones prohíben. Con «Password» completo, un único mensaje «Required» es la señal de que «Username» se trató como vacío.
 
 **Pasos:**
@@ -77,6 +81,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sesión propia
 **Datos:** ninguno (credenciales vía `getCredentials()`)
 **Riesgo:** el logout solo cambia la pantalla o borra la cookie del navegador, pero la sesión sigue activa en el servidor: quien tenga la cookie anterior puede volver al Dashboard.
+**Tag:** `@smoke`
 
 **Pasos:**
 
@@ -96,6 +101,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sin sesión
 **Datos:** ninguno
 **Riesgo:** una ruta interna es accesible sin autenticar o muestra datos del Dashboard a un visitante anónimo.
+**Tag:** `@regression`
 
 **Pasos:**
 
@@ -111,6 +117,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 **Estado inicial:** sin sesión
 **Datos:** ninguno
 **Riesgo:** el enlace está roto o lleva a una pantalla distinta de la de restablecimiento.
+**Tag:** ninguno
 **Nota de locator:** «Forgot your password?» es un `<p>` clicable sin rol de enlace, así que se localiza con `getByText`. Es una excepción justificada a la convención de usar `getByRole` en elementos interactivos.
 
 **Pasos:**

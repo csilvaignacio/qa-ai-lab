@@ -2,7 +2,7 @@ import { test, expect } from '@fixtures/hooks-fixture';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test.describe('Enlace «Forgot your password?»', () => {
+test.describe('Recuperar contraseña', () => {
   test(
     '«Forgot your password?» abre la pantalla «Reset Password»',
     { annotation: { type: 'spec', description: 'specs/login.plan.md' } },

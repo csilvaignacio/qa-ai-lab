@@ -69,6 +69,7 @@ Sigue la skill `playwright-cli-session`, que tienes precargada, para abrir la ap
 | --------- | ------ |
 ```
 
+- **Grupo:** el área funcional en una a tres palabras (`Login`, `Sesión`), con el criterio de la skill `playwright-conventions`. Es el título del `test.describe`.
 - **Archivo:** en inglés y en kebab-case.
 - **Riesgo:** un defecto concreto ("acepta una contraseña incorrecta"), no una descripción del paso ("prueba el login"). Si dos escenarios detectan el mismo defecto, sobra uno.
 - **Tag:** lo decides tú, con el criterio de la skill `playwright-conventions`, que tienes precargada. Sale del `Riesgo`: qué pasa si ese flujo falla. No se pone por defecto; si no corresponde, escribe "ninguno".

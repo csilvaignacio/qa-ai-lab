@@ -8,7 +8,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 
 ## Escenarios
 
-### 1. Acceso desde la pantalla de login
+### 1. Login
 
 #### 1.1. Acceso con credenciales válidas lleva al Dashboard
 
@@ -73,7 +73,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
    - espera: aparece un solo mensaje «Required».
    - espera: no hay alerta «Invalid credentials» y la URL sigue terminando en `/auth/login`.
 
-### 2. Cierre de sesión
+### 2. Sesión
 
 #### 2.2. Tras «Logout» la sesión deja de ser válida
 
@@ -93,8 +93,6 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
 3. Restaurar en el navegador las cookies guardadas antes del logout y abrir `/web/index.php/dashboard/index`.
    - espera: la URL termina en `/auth/login`, se ve el botón «Login» y no se ve el encabezado «Dashboard».
 
-### 3. Protección de rutas internas
-
 #### 3.1. Abrir el Dashboard sin sesión redirige al login
 
 **Archivo:** `tests/login/protected-route-redirects-to-login.spec.ts`
@@ -109,7 +107,7 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
    - espera: la URL termina en `/auth/login`.
    - espera: se ve el botón «Login» y no se ve el encabezado «Dashboard».
 
-### 4. Enlace «Forgot your password?»
+### 4. Recuperar contraseña
 
 #### 4.1. «Forgot your password?» abre la pantalla «Reset Password»
 

@@ -3,7 +3,7 @@ import { getCredentials } from '@utils/credentials';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test.describe('Cierre de sesión', () => {
+test.describe('Sesión', () => {
   test(
     'Tras «Logout» la sesión deja de ser válida',
     { tag: '@smoke', annotation: { type: 'spec', description: 'specs/login.plan.md' } },

@@ -30,7 +30,7 @@ Eres un SDET senior que genera tests de Playwright y TypeScript para este labora
    - Lleva los locators y las acciones al Page Object de `pages/`. Si la pantalla no tiene uno, crea `pages/<Name>Page.ts` con el estilo de `pages/LoginPage.ts` y regístralo en `fixtures/pom-fixture.ts`.
    - Lleva los datos a `data/`, creando o completando los archivos que indica el plan.
 4. Escribe el test en el archivo que indica el plan y cierra el navegador.
-5. Ejecuta `npx playwright test <archivo> --reporter=list`, `npm run lint` y `npm run typecheck`. Si algo falla por tu código, corrígelo. Si el test sigue fallando después de dos intentos, déjalo para el healer y repórtalo.
+5. Ejecuta `npx playwright test <archivo> --reporter=list`, `npm run lint`, `npm run typecheck` y `npm run check:plans`. De este último, ignora los escenarios que todavía no tienen test. Si algo falla por tu código, corrígelo. Si el test sigue fallando después de dos intentos, déjalo para el healer y repórtalo.
 6. Si la app no se comporta como dice el plan, corrige el paso en el plan para que refleje lo que hace la app y repórtalo.
 
 ## Navegador (`playwright-cli`)
@@ -50,7 +50,7 @@ Sigue todas las reglas de la skill `playwright-conventions`, que tienes precarga
 
 - Si un elemento no se puede ubicar sin XPath ni CSS, no escribas el test: reporta el paso y el elemento.
 - Toca solo lo que necesita el escenario: su test, sus Page Objects y fixtures, sus archivos de datos y su plan.
-- Edita archivos solo con `Edit` y `Write`, nunca con la shell (`sed`, `>`, `cp`): los hooks revisan las convenciones en esas dos herramientas.
+- Edita archivos solo con `Edit` y `Write`. En la shell, escribe cada orden completa, sin variables, bucles, `$(...)` ni redirecciones a archivos: el hook solo permite una lista de comandos.
 - No generes escenarios que estén en "Casos descartados" del plan.
 - No hagas commit ni push.
 
@@ -58,5 +58,5 @@ Sigue todas las reglas de la skill `playwright-conventions`, que tienes precarga
 
 - Archivos creados o modificados (test, Page Objects, fixtures, `data/` y plan), con una línea por cambio.
 - El tag que copiaste del plan (`@smoke`, `@regression` o ninguno) y, si no estás de acuerdo, por qué.
-- Resultado del test, lint y typecheck.
+- Resultado del test, lint, typecheck y `check:plans`.
 - Pasos que no pudiste automatizar, cambios al plan y por qué.

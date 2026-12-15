@@ -31,7 +31,7 @@ export default defineConfig(
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-unused-vars': [
         'warn',
-        { argsIgnorePattern: '^(gotoUrl|_)', varsIgnorePattern: '^_' },
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
     },
   },
@@ -93,11 +93,17 @@ export default defineConfig(
     },
   },
   {
-    // Hooks de los agentes: scripts de Node en CommonJS
-    files: ['.claude/hooks/**/*.cjs'],
+    // Hooks de los agentes y scripts del repo: Node en CommonJS
+    files: ['.claude/hooks/**/*.cjs', 'scripts/**/*.cjs'],
     languageOptions: {
       sourceType: 'commonjs',
-      globals: { require: 'readonly', process: 'readonly', module: 'readonly' },
+      globals: {
+        require: 'readonly',
+        process: 'readonly',
+        module: 'readonly',
+        console: 'readonly',
+        __dirname: 'readonly',
+      },
     },
     rules: {
       '@typescript-eslint/no-require-imports': 'off',

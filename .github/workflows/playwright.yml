@@ -26,13 +26,23 @@ jobs:
         run: npm run typecheck
       - name: Format check
         run: npm run format:check
+      - name: Plans match tests
+        run: npm run check:plans
+      - name: Hook tests
+        run: npm run test:hooks
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
       - name: Run Playwright tests
         run: npx playwright test
+      # El reporte de un fallo puede incluir la contraseña y las cookies de sesión (trace y snapshot),
+      # y en un repo público cualquiera puede descargar los artifacts. Por eso se sube cifrado.
+      # Para abrirlo: 7z x playwright-report.7z, con el valor del secreto PASSWORD.
+      - name: Encrypt report
+        if: ${{ failure() && hashFiles('playwright-report/index.html') != '' }}
+        run: 7z a -p"$PASSWORD" -mhe=on playwright-report.7z playwright-report/
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        if: ${{ failure() && hashFiles('playwright-report.7z') != '' }}
         with:
           name: playwright-report
-          path: playwright-report/
-          retention-days: 30
+          path: playwright-report.7z
+          retention-days: 7

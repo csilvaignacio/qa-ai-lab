@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "check:plans": "node scripts/check-plans.cjs",
-    "test:hooks": "node --test .claude/hooks/hooks.test.cjs scripts/check-plans.test.cjs"
+    "test:hooks": "node --test .claude/hooks/hooks.test.cjs scripts/check-plans.test.cjs",
+    "test:plans": "node --test scripts/check-plans.test.cjs"
   },
   "keywords": [],
   "author": "",

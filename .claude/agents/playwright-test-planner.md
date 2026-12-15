@@ -96,7 +96,7 @@ Sirve para ver lo que falta: un caso ausente no se nota leyendo la lista de esce
 - **Entradas que se combinan:** cruza los estados de cada una (válido, inválido, vacío) y escribe una fila por combinación. En un login son usuario × contraseña, y "usuario válido + contraseña incorrecta" es una fila distinta de "usuario inexistente + contraseña incorrecta": detectan defectos diferentes. Agrupa dos combinaciones solo si la app las trata igual, y nómbralas las dos en la fila.
 - **Lo demás:** una fila por cada acción, regla o cambio de estado del módulo, y por cada punto del alcance del encargo. El alcance es el mínimo, no el límite.
 - **Versión anterior del plan:** cada escenario y cada caso descartado que tenía aparece en la tabla nueva. Nada desaparece sin motivo.
-- **Lo que no puedas probar en vivo también va en la tabla.** Si un caso necesita credenciales reales, no lo ejecutes: planifícalo con `getCredentials()` y dilo en tu respuesta como "no observado".
+- **Lo que no puedas probar en vivo también va en la tabla.** Si un caso concreto necesita credenciales reales (por ejemplo, el login válido), no lo ejecutes: planifícalo con `getCredentials()` y dilo en tu respuesta como "no observado". Esto vale para casos sueltos: si no puedes entrar a la app, detente como indica la skill `playwright-cli-session`.
 
 ## Datos de prueba
 

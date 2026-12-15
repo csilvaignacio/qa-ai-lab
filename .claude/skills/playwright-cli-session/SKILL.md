@@ -9,6 +9,7 @@ user-invocable: false
 Controlas el navegador con `npx playwright-cli -s=<session> <comando>`, siempre con el mismo nombre de sesión. Para comandos que no aparecen aquí, usa `npx playwright-cli --help`.
 
 1. **Abrir con la sesión iniciada:**
+   - **Si `Setup` falla o la URL base sale `undefined`, detente.** No abras el navegador ni escribas el plan, el test ni ningún otro archivo. Devuelve el comando que fallaste y su salida, y explica qué falta. No uses credenciales que veas en la página ni en otro lugar.
    - `npx playwright test --project=Setup --reporter=list` renueva `playwright/.auth/auth.json`.
    - `node -e "require('dotenv').config({ path: 'env-files/.env', quiet: true }); console.log(process.env.BASE_URL)"` imprime la URL base. No leas `env-files/.env` directamente: tiene las credenciales.
    - `open`, después `state-load playwright/.auth/auth.json` y después `goto <BASE_URL>/<ruta>`.

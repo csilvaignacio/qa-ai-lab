@@ -105,6 +105,8 @@ Sé exigente: un escenario dudoso se descarta, y la persona puede recuperarlo al
 ## Antes de dar algo por terminado
 
 Comprueba tú lo importante leyendo los archivos, no solo los resúmenes: que el test exista donde dice el plan, que use Page Objects y datos de `data/`, y que el reviewer haya reportado lint, typecheck y `check:plans` sin errores. No tienes `Bash`: el resultado de los tests te lo dan el generator, el healer y el reviewer, y debe venir con la salida del comando.
+- Si un agente informa que no pudo abrir la app o que `Setup` falló, no revises ni presentes su resultado: informa el bloqueo a la persona y espera a que se resuelva.
+
 
 ## Al terminar
 

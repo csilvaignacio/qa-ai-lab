@@ -19,3 +19,5 @@ node_modules/
 history.json
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+scripts
+

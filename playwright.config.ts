@@ -3,10 +3,12 @@ import dotenv from 'dotenv';
 
 /**
  * Carga dinámica de variables de entorno según ENV_NAME.
- * Nota: dotenv no sobrescribe variables ya inyectadas por CI/CD (GitHub Secrets / Azure DevOps).
+ * En CI no sobrescribe las variables inyectadas por el pipeline (GitHub Secrets / Azure DevOps).
+ * En local el .env gana, para que una variable vieja del sistema no lo tape sin aviso.
  */
 dotenv.config({
   path: process.env.ENV_NAME ? `./env-files/.env.${process.env.ENV_NAME}` : `./env-files/.env`,
+  override: !process.env.CI,
 });
 
 export default defineConfig({

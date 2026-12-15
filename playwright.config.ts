@@ -20,7 +20,10 @@ export default defineConfig({
     timeout: 15000,
   },
   // En CI nunca abrimos servidor interactivo para no bloquear el pipeline; en local abre automático
-  reporter: [['html', { open: process.env.CI ? 'never' : 'always' }]],
+  // y sumamos 'list': el log enmascara los secretos, así que se puede leer sin descargar el reporte
+  reporter: process.env.CI
+    ? [['list'], ['html', { open: 'never' }]]
+    : [['html', { open: 'always' }]],
   use: {
     baseURL: process.env.BASE_URL,
     screenshot: 'only-on-failure',

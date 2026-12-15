@@ -1,9 +1,11 @@
 // Hook PreToolUse para los agentes de Playwright.
-// Uso: node .claude/hooks/guard.cjs <planner|generator|healer>
+// Uso: node .claude/hooks/guard.cjs <planner|generator|healer|reviewer>
 // Bloquea (exit 2) la escritura de archivos protegidos y de patrones prohibidos por las convenciones,
-// y los comandos de shell que modifican archivos protegidos (sed -i, >, rm, mv, cp...).
+// y todo comando de shell que no esté en la lista de permitidos: así los agentes solo escriben con Edit y Write.
 // El mensaje de stderr le llega al agente, que corrige y reintenta.
 const path = require('path');
+const { parse } = require('./shell.cjs');
+const { recordWrite } = require('./written-files.cjs');
 
 const role = process.argv[2] || 'generator';
 
@@ -23,6 +25,7 @@ const PROTECTED = [
   'playwright/.auth/',
   '.claude/',
   '.github/',
+  'scripts/',
 ];
 // El generator registra Page Objects en pom-fixture.ts; el healer no toca fixtures.
 const PROTECTED_BY_ROLE = {
@@ -107,6 +110,12 @@ function block(reason) {
   process.exit(2);
 }
 
+// Anota el archivo para que verify-on-stop.cjs revise solo lo que escribió este agente.
+function allowWrite() {
+  recordWrite(stdin, rel);
+  process.exit(0);
+}
+
 // Registro de cada decisión en un archivo temporal, fuera del repo, para comprobar que el hook se ejecuta.
 let rel = '-';
 process.on('exit', (code) => {
@@ -118,23 +127,53 @@ process.on('exit', (code) => {
   }
 });
 
-// Comandos de shell que escriben, mueven o borran archivos. Las redirecciones a /dev/null y 2>&1 no cuentan.
-const WRITE_COMMAND =
-  /(>|\btee\b|\bsed\s+-i|\bperl\s+-i|\b(rm|mv|cp|del|touch)\b|Set-Content|Add-Content|Out-File|Remove-Item|Move-Item|Copy-Item|New-Item)/i;
+// Órdenes de shell permitidas. Cada parte de un comando compuesto tiene que coincidir con una.
+const READ_COMMANDS = [
+  /^(cat|head|tail|ls|wc|diff|grep|echo|pwd|sleep|true|cd)(\s|$)/,
+  /^sed -n ['"]?[\d,$]+p['"]?(\s+[^-\s]\S*)*$/,
+  /^git (status|diff|log|show|ls-files|grep)(\s|$)(?!(.*\s)?(--output|--ext-diff|--open-files-in-pager|-O))/,
+  /^npm run (-s |--silent )?(lint|typecheck|format:check|check:plans)$/,
+  /^npx prettier (--check|-c)\s(?!(.*\s)?(--write|-w)(\s|$))/,
+];
+const BROWSER_COMMANDS = [
+  /^npx playwright-cli(\s|$)/,
+  /^(PLAYWRIGHT_HTML_OPEN=never )?npx playwright test(\s|$)/,
+  /^node -e "require\('dotenv'\)\.config\(\{ path: 'env-files\/\.env', quiet: true \}\); console\.log\(process\.env\.BASE_URL\)"$/,
+];
+const ALLOWED_COMMANDS =
+  role === 'reviewer' ? READ_COMMANDS : READ_COMMANDS.concat(BROWSER_COMMANDS);
+
+function checkCommand(command, protectedPaths) {
+  const { segments, unsafe } = parse(command);
+  const hint =
+    role === 'reviewer'
+      ? 'El reviewer solo lee: cat, grep, git status/diff/log/show y npm run lint, typecheck, format:check y check:plans.'
+      : 'Escribe cada orden completa, sin variables, bucles ni $(...), y edita archivos solo con Edit o Write. ' +
+        'Permitidos: playwright-cli, playwright test, npm run lint/typecheck/format:check/check:plans, ' +
+        'git status/diff/log/show/ls-files/grep, cat, head, tail, ls, grep y diff.';
+  if (unsafe) return `El comando tiene ${unsafe}. ${hint}`;
+  const denied = segments.find((s) => !ALLOWED_COMMANDS.some((re) => re.test(s)));
+  if (denied) {
+    return `La orden "${denied.slice(0, 80)}" no está permitida para el agente ${role}. ${hint}`;
+  }
+  // playwright-cli puede guardar capturas, estados y código en la ruta que se le indique.
+  const overwrites = segments.some(
+    (s) =>
+      /^npx playwright-cli\s/.test(s) &&
+      !/ state-load playwright\/\.auth\/auth\.json$/.test(s) &&
+      protectedPaths.some((p) => s.includes(p))
+  );
+  return overwrites ? `playwright-cli no puede usar rutas protegidas. ${hint}` : undefined;
+}
 
 const stdin = readStdin();
 const input = stdin.tool_input || {};
 
 if (stdin.tool_name === 'Bash' || stdin.tool_name === 'PowerShell') {
-  const command = (input.command || '').replace(/\d?>&\d|\d?>\s*(\/dev\/null|\$null|nul)\b/gi, '');
-  rel = `$ ${command.slice(0, 100)}`;
-  const protectedPaths = PROTECTED.concat(PROTECTED_BY_ROLE[role] || []);
-  const target = protectedPaths.find((p) => command.includes(p));
-  if (WRITE_COMMAND.test(command) && target) {
-    block(
-      `El comando modifica ${target}, que está protegido para el agente ${role}. Edita solo con Edit o Write y nunca toques archivos protegidos.`
-    );
-  }
+  const command = input.command || '';
+  rel = `$ ${command.replace(/\s+/g, ' ').slice(0, 100)}`;
+  const reason = checkCommand(command, PROTECTED.concat(PROTECTED_BY_ROLE[role] || []));
+  if (reason) block(reason);
   process.exit(0);
 }
 
@@ -142,7 +181,11 @@ const file = input.file_path;
 if (!file) process.exit(0);
 rel = relativePath(file);
 
-if (rel.startsWith('..')) block(`El archivo ${rel} está fuera del proyecto.`);
+if (rel.startsWith('..') || path.isAbsolute(rel)) {
+  block(`El archivo ${rel} está fuera del proyecto.`);
+}
+
+if (role === 'reviewer') block('El reviewer no modifica archivos: reporta el hallazgo.');
 
 // El planner solo escribe planes.
 if (role === 'planner' && !rel.startsWith('specs/')) {
@@ -150,14 +193,16 @@ if (role === 'planner' && !rel.startsWith('specs/')) {
 }
 
 const protectedPaths = PROTECTED.concat(PROTECTED_BY_ROLE[role] || []);
-const hit = protectedPaths.find((p) => (p.endsWith('/') ? rel.startsWith(p) : rel === p));
+// Sin distinguir mayúsculas: en Windows y macOS, Package.json y package.json son el mismo archivo.
+const lowerRel = rel.toLowerCase();
+const hit = protectedPaths.find((p) => (p.endsWith('/') ? lowerRel.startsWith(p) : lowerRel === p));
 if (hit) {
   block(
     `El archivo ${rel} está protegido para el agente ${role}. No lo modifiques: reporta el problema.`
   );
 }
 
-if (!/\.ts$/.test(rel)) process.exit(0);
+if (!/\.ts$/.test(rel)) allowWrite();
 
 const code = stripComments(newText(input));
 const isTest = rel.startsWith('tests/');
@@ -166,4 +211,4 @@ const violations = FORBIDDEN.filter(
 ).map(([, rule]) => `- ${rule}`);
 
 if (violations.length) block(`${rel} rompe estas reglas:\n${violations.join('\n')}`);
-process.exit(0);
+allowWrite();

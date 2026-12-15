@@ -6,6 +6,28 @@ Pantalla de acceso de OrangeHRM (`/web/index.php/auth/login`), cierre de sesión
 
 Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Los escenarios «sin sesión» y «sesión propia» deben arrancar con el estado de almacenamiento vacío (`test.use({ storageState: { cookies: [], origins: [] } })`). El login válido usa `getCredentials()`; el logout solo se hace en la sesión que el propio test inició, nunca en la compartida.
 
+## Cobertura
+
+| Condición o combinación                                            | Destino |
+| ------------------------------------------------------------------ | ------- |
+| Usuario válido + contraseña válida                                 | 1.1     |
+| Usuario válido + contraseña incorrecta                             | 1.7     |
+| Usuario inexistente + contraseña incorrecta                        | 1.2     |
+| Usuario inexistente + contraseña válida                            | 1.8     |
+| «Username» vacío + «Password» vacío                                | 1.3     |
+| «Username» lleno + «Password» vacío                                | 1.4     |
+| «Username» vacío o con solo espacios + «Password» lleno            | 1.5     |
+| El mensaje «Required» desaparece al completar el campo             | 1.9     |
+| «Password» enmascarado                                             | 1.6     |
+| Logout: vuelve al login                                            | 2.1     |
+| Logout: la sesión anterior deja de servir                          | 2.2     |
+| Ruta interna sin sesión: redirige al login                         | 3.1     |
+| Ruta interna sin sesión: vuelve a la ruta pedida tras autenticarse | 3.2     |
+| Recuperar contraseña: abrir la pantalla                            | 4.1     |
+| Recuperar contraseña: cancelar                                     | 4.2     |
+| Recuperar contraseña: enviar con «Username» vacío                  | 4.3     |
+| Recuperar contraseña: enviar con un usuario inexistente            | 4.4     |
+
 ## Escenarios
 
 ### 1. Login
@@ -73,6 +95,22 @@ Nota para el generator: el proyecto `chromium` carga esa sesión por defecto. Lo
    - espera: aparece un solo mensaje «Required».
    - espera: no hay alerta «Invalid credentials» y la URL sigue terminando en `/auth/login`.
 
+#### 1.7. Usuario válido con contraseña incorrecta muestra «Invalid credentials»
+
+**Archivo:** `tests/login/login-wrong-password.spec.ts`
+**Estado inicial:** sin sesión
+**Datos:** `user.invalid.password` en `data/login/user.json` (el usuario válido sale de `getCredentials()`)
+**Riesgo:** acepta cualquier contraseña si el usuario existe: quien conozca un nombre de usuario entra en su cuenta. El escenario 1.2 no lo detecta, porque usa un usuario que no existe.
+**Tag:** `@regression`
+
+**Pasos:**
+
+1. Abrir la pantalla de login.
+   - espera: se ve el botón «Login».
+2. Completar «Username» con el usuario de `getCredentials()` y «Password» con `user.invalid.password`, y pulsar «Login».
+   - espera: aparece una alerta con el texto «Invalid credentials».
+   - espera: la URL sigue terminando en `/auth/login` y no se ve el encabezado «Dashboard».
+
 ### 2. Sesión
 
 #### 2.2. Tras «Logout» la sesión deja de ser válida
@@ -135,10 +173,14 @@ Las credenciales válidas no van en `data/`: se obtienen con `getCredentials()`.
 
 ## Casos descartados
 
-| Escenario                                                                | Motivo                                                                          |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| 1.4. Con «Username» lleno y «Password» vacío solo se exige la contraseña | Misma clase de equivalencia que 1.3 (campo obligatorio vacío).                  |
-| 1.6. El campo «Password» enmascara lo que se escribe                     | Solo comprueba un atributo HTML fijo.                                           |
-| 2.1. «Logout» devuelve a la pantalla de login                            | Fusionado en 2.2, que ya pasa por esos pasos.                                   |
-| 3.2. Tras autenticarse se vuelve a la ruta interna solicitada            | El comportamiento se observó una sola vez y no está confirmado que sea estable. |
-| 4.2. «Cancel» vuelve a la pantalla de login                              | Navegación simple y de bajo riesgo.                                             |
+| Escenario                                                                | Motivo                                                                                                                |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 1.4. Con «Username» lleno y «Password» vacío solo se exige la contraseña | Misma clase de equivalencia que 1.3 (campo obligatorio vacío).                                                        |
+| 1.6. El campo «Password» enmascara lo que se escribe                     | Solo comprueba un atributo HTML fijo.                                                                                 |
+| 1.8. Usuario inexistente con contraseña válida                           | Misma clase de equivalencia que 1.2 (el usuario no existe), y obligaría a enviar la contraseña real con otro usuario. |
+| 1.9. El mensaje «Required» desaparece al completar el campo              | Comportamiento visual del formulario, de bajo riesgo.                                                                 |
+| 2.1. «Logout» devuelve a la pantalla de login                            | Fusionado en 2.2, que ya pasa por esos pasos.                                                                         |
+| 3.2. Tras autenticarse se vuelve a la ruta interna solicitada            | El comportamiento se observó una sola vez y no está confirmado que sea estable.                                       |
+| 4.2. «Cancel» vuelve a la pantalla de login                              | Navegación simple y de bajo riesgo.                                                                                   |
+| 4.3. Enviar la recuperación con «Username» vacío                         | Misma clase de validación que 1.3 (campo obligatorio vacío).                                                          |
+| 4.4. Enviar la recuperación con un usuario inexistente                   | Envía una solicitud real en un demo compartido.                                                                       |

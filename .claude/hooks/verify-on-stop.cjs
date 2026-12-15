@@ -1,12 +1,13 @@
 // Hook Stop de los agentes que escriben archivos (planner, generator y healer).
-// Antes de que el agente termine: formatea con Prettier los archivos cambiados (también los planes de specs/)
-// y corre ESLint y tsc sobre los .ts.
+// Antes de que el agente termine: formatea con Prettier los archivos que escribió (también los planes de specs/)
+// y corre ESLint y tsc sobre los .ts. No toca los archivos que la persona tenga a medio editar.
 // Si hay errores en esos archivos, bloquea el cierre (exit 2) y le devuelve los errores al agente.
 // Corta después de MAX_RETRIES bloqueos para no dejar al agente en un bucle.
 const { execSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { agentKey, writtenFiles, clearWrites } = require('./written-files.cjs');
 
 const MAX_RETRIES = 3;
 const CODE_DIRS = /^(tests|pages|fixtures|utils|data|specs)\//;
@@ -28,13 +29,8 @@ try {
 
 process.chdir(process.env.CLAUDE_PROJECT_DIR || process.cwd());
 
-// Archivos de código cambiados o nuevos respecto del último commit.
-const changed = run('git status --porcelain --untracked-files=all')
-  .out.split('\n')
-  .filter((l) => l && !l.startsWith(' D') && !l.startsWith('D '))
-  .map((l) => l.slice(3).trim().replace(/^"|"$/g, ''))
-  .map((f) => (f.includes(' -> ') ? f.split(' -> ')[1] : f))
-  .filter((f) => CODE_DIRS.test(f) && fs.existsSync(f));
+// Solo los archivos que escribió este agente, según el registro de guard.cjs.
+const changed = writtenFiles(input).filter((f) => CODE_DIRS.test(f) && fs.existsSync(f));
 
 if (changed.length === 0) process.exit(0);
 
@@ -51,7 +47,7 @@ if (tsFiles.length) {
 }
 
 // tsc revisa todo el proyecto; solo cuentan los errores de los archivos cambiados.
-const tsc = run('npx --no-install tsc --noEmit');
+const tsc = tsFiles.length ? run('npx --no-install tsc --noEmit') : { ok: true };
 if (!tsc.ok) {
   const own = tsc.out
     .split('\n')
@@ -59,15 +55,17 @@ if (!tsc.ok) {
   if (own.length) problems.push(`TypeScript:\n${own.join('\n')}`);
 }
 
-const counterFile = path.join(os.tmpdir(), `qa-ai-lab-stop-${input.session_id || 'default'}.txt`);
+const counterFile = path.join(os.tmpdir(), `qa-ai-lab-stop-${agentKey(input)}.txt`);
 if (problems.length === 0) {
   fs.rmSync(counterFile, { force: true });
+  clearWrites(input);
   process.exit(0);
 }
 
 const attempts = Number(fs.existsSync(counterFile) ? fs.readFileSync(counterFile, 'utf8') : 0) + 1;
 if (attempts > MAX_RETRIES) {
   fs.rmSync(counterFile, { force: true });
+  clearWrites(input);
   process.stderr.write(
     `Quedan errores tras ${MAX_RETRIES} intentos; se permite terminar. Repórtalos.\n`
   );

@@ -1,15 +1,3 @@
-// fixtures/hooks-fixture.ts
-import { test as baseTest } from '@fixtures/pom-fixture';
-
-type HooksFixtureType = {
-  gotoUrl: void;
-};
-
-export const test = baseTest.extend<HooksFixtureType>({
-  gotoUrl: async ({ loginPage }, use) => {
-    await loginPage.goto(); // Actúa como beforeEach bajo demanda
-    await use();
-  },
-});
-
+// Punto único desde el que los tests importan test y expect. Los hooks compartidos se agregan aquí.
+export { test } from '@fixtures/pom-fixture';
 export { expect } from '@playwright/test';
